@@ -1,0 +1,133 @@
+Build a full-stack mobile application called 
+"Real-Time Smart Expense Categorization Engine"
+
+Tech Stack:
+Frontend: React Native (Android-first)
+Backend: Node.js + Express
+Database: MongoDB Atlas
+Authentication: JWT
+
+CORE OBJECTIVE:
+The app must automatically detect payment transactions from Android notifications (UPI apps, banking apps, SMS apps), extract transaction details, categorize expenses, and display real-time financial insights.
+
+----------------------------------
+MOBILE APP REQUIREMENTS (React Native)
+----------------------------------
+
+1. Notification Listener:
+   - Request Android Notification Access permission.
+   - Listen to notifications from:
+       - Google Pay
+       - PhonePe
+       - Paytm
+       - Banking apps
+       - SMS apps
+   - Filter only payment-related notifications.
+
+2. Notification Parsing Engine:
+   Extract:
+       - Amount (₹)
+       - Merchant Name
+       - Transaction Date & Time
+       - Payment Method (UPI/Card/Bank)
+
+   Use:
+       - Regex
+       - Keyword detection
+       - Multiple message format handling
+
+3. Categorization Engine:
+   Automatically classify into:
+       - Food
+       - Travel
+       - Shopping
+       - Bills
+       - Entertainment
+       - Others
+
+   Use:
+       - Keyword-to-category mapping
+       - Merchant recognition
+       - Fallback category "Others"
+
+4. After parsing:
+   - Send transaction data securely to backend API.
+   - Store locally as backup using AsyncStorage.
+
+5. Dashboard Screen:
+   - Total monthly expense
+   - Pie chart (Category Distribution)
+   - Monthly bar graph
+   - Spending trend line chart
+   - Top merchants list
+   - Animated modern UI
+   - Dark mode
+
+----------------------------------
+BACKEND REQUIREMENTS (Node + Express)
+----------------------------------
+
+1. User Authentication:
+   - Register/Login
+   - JWT authentication
+   - Password hashing (bcrypt)
+
+2. Transaction API:
+   - POST /transactions
+   - GET /transactions
+   - GET /transactions/monthly
+   - GET /insights
+
+3. MongoDB Schema:
+
+User:
+   - name
+   - email
+   - password
+
+Transaction:
+   - userId
+   - amount
+   - merchant
+   - category
+   - paymentMethod
+   - date
+   - rawNotificationText
+
+4. Insights Engine:
+   - Compare current month vs previous month
+   - Calculate % increase/decrease
+   - Generate smart financial messages:
+       - "You spent 24% more on Food this month"
+       - "Travel is your highest spending category"
+
+----------------------------------
+ADVANCED FEATURES
+----------------------------------
+
+- Budget limits per category
+- Alert when limit exceeded
+- Monthly PDF report generation
+- Push notification insights
+- Docker deployment
+- Production-ready architecture
+
+----------------------------------
+ARCHITECTURE FLOW
+----------------------------------
+
+Android Notification
+        ↓
+React Native Listener
+        ↓
+Parsing + Categorization
+        ↓
+Secure API Call
+        ↓
+Express Backend
+        ↓
+MongoDB
+        ↓
+Insights Engine
+        ↓
+Dashboard Visualization
